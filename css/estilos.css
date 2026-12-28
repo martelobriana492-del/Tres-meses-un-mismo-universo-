@@ -787,6 +787,21 @@ h1 {
   50% {
     background-position: 100% 50%;
     filter: brightness(1.2);
+   /* MANTENER LOS PLANETAS EN MOVIMIENTO */
+
+.destino .esfera,
+.destino:hover .esfera,
+.destino:active .esfera {
+  animation-play-state: running !important;
+}
+
+/* EVITAR QUE EL TOQUE CONGELE LA ANIMACIÓN */
+
+@media (hover: none) and (pointer: coarse) {
+  .destino .esfera {
+    animation-play-state: running !important;
+  }
+}
   }
 }
 
