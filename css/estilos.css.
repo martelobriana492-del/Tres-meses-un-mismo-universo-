@@ -1,0 +1,260 @@
+
+/* =================================
+   TRES MESES, UN MISMO UNIVERSO
+   SISTEMA VISUAL DE LA EXPEDICIÓN
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #030711;
+  color: #e5edf8;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.pantalla {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.portada {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+      #152c4b 0%,
+      #09172b 35%,
+      #030711 75%);
+}
+
+/* FONDO ESPACIAL */
+
+.espacio-fondo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.estrellas {
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 30% 70%, #b8d8ff, transparent),
+    radial-gradient(1px 1px at 60% 40%, #fff, transparent),
+    radial-gradient(2px 2px at 80% 15%, #dceaff, transparent),
+    radial-gradient(1px 1px at 90% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 45% 35%, #fff, transparent),
+    radial-gradient(2px 2px at 20% 90%, #8abaff, transparent);
+
+  background-size: 350px 350px;
+  animation: movimientoEstrellas 100s linear infinite;
+}
+
+.nebulosa {
+  position: absolute;
+  width: 75vw;
+  height: 75vw;
+  max-width: 700px;
+  max-height: 700px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(45, 91, 145, 0.18),
+    rgba(19, 45, 78, 0.08) 45%,
+    transparent 70%
+  );
+  filter: blur(30px);
+}
+
+/* CONTENIDO */
+
+.contenido-portada {
+  position: relative;
+  z-index: 3;
+  width: 90%;
+  max-width: 750px;
+  text-align: center;
+  padding: 35px 15px;
+  animation: aparicion 2s ease both;
+}
+
+.etiqueta {
+  color: #91b5df;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 65px);
+  font-weight: 300;
+  letter-spacing: 5px;
+  line-height: 1.25;
+  text-shadow: 0 0 35px rgba(132, 181, 239, 0.35);
+}
+
+.linea-luminosa {
+  width: 100px;
+  height: 1px;
+  background: #a9c7eb;
+  margin: 30px auto;
+  box-shadow: 0 0 15px #7eb7f4;
+}
+
+.subtitulo {
+  font-size: 16px;
+  letter-spacing: 9px;
+  color: #d5e3f5;
+}
+
+.identificador {
+  color: #7f9fca;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 18px;
+}
+
+.descripcion {
+  color: #aabbd0;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 35px auto;
+}
+
+/* BOTÓN */
+
+button {
+  background: rgba(112, 153, 204, 0.08);
+  color: #e5edf8;
+  border: 1px solid rgba(174, 199, 229, 0.65);
+  padding: 17px 30px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+button:hover {
+  background: rgba(116, 169, 231, 0.2);
+  box-shadow: 0 0 25px rgba(106, 166, 235, 0.35);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.nota {
+  color: #607b9d;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 35px;
+}
+
+/* CORTINAS METÁLICAS */
+
+.cortina {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  width: 50.5%;
+  height: 100%;
+  background:
+    linear-gradient(
+      90deg,
+      #101b2b,
+      #8295aa 15%,
+      #25364d 35%,
+      #a8b7c7 50%,
+      #27384d 70%,
+      #101a29
+    );
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.cortina-izquierda {
+  left: 0;
+  border-right: 2px solid #b9c9dc;
+  animation: abrirIzquierda 2.8s cubic-bezier(.75,0,.25,1) 0.5s forwards;
+}
+
+.cortina-derecha {
+  right: 0;
+  border-left: 2px solid #b9c9dc;
+  animation: abrirDerecha 2.8s cubic-bezier(.75,0,.25,1) 0.5s forwards;
+}
+
+/* ANIMACIONES */
+
+@keyframes abrirIzquierda {
+  to {
+    transform: translateX(-105%);
+  }
+}
+
+@keyframes abrirDerecha {
+  to {
+    transform: translateX(105%);
+  }
+}
+
+@keyframes movimientoEstrellas {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-350px);
+  }
+}
+
+@keyframes aparicion {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+  .contenido-portada {
+    width: 94%;
+  }
+
+  h1 {
+    letter-spacing: 3px;
+  }
+
+  .etiqueta {
+    letter-spacing: 3px;
+  }
+
+  .subtitulo {
+    letter-spacing: 6px;
+  }
+
+  button {
+    padding: 16px 22px;
+  }
+}
