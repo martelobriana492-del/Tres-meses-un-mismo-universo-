@@ -1,10 +1,11 @@
-
+ 
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030711">
+
   <title>Tres meses, un mismo universo</title>
 
   <link rel="stylesheet" href="css/estilos.css">
@@ -12,63 +13,157 @@
 
 <body>
 
-  <main id="app">
+<main id="app">
 
-    <!-- PORTADA DE LA EXPEDICIÓN -->
-    <section id="portada" class="pantalla portada">
+  <!-- PORTADA -->
+  <section id="portada" class="pantalla portada">
 
-      <div class="espacio-fondo">
-        <div class="estrellas"></div>
-        <div class="nebulosa"></div>
+    <div class="espacio-fondo">
+      <div class="estrellas"></div>
+      <div class="nebulosa"></div>
+    </div>
+
+    <div class="cortina cortina-izquierda"></div>
+    <div class="cortina cortina-derecha"></div>
+
+    <div class="contenido-portada">
+
+      <p class="etiqueta">
+        TRANSMISIÓN PRIVADA · BRY
+      </p>
+
+      <h1>
+        TRES MESES,<br>
+        UN MISMO UNIVERSO
+      </h1>
+
+      <div class="linea-luminosa"></div>
+
+      <p class="subtitulo">BRY × BLADI</p>
+
+      <p class="identificador">
+        MISSION 06.01.27
+      </p>
+
+      <p class="descripcion">
+        Una expedición especial está esperando ser iniciada.
+      </p>
+
+      <button id="iniciar-expedicion">
+        INICIAR EXPEDICIÓN
+      </button>
+
+      <p class="nota">
+        SISTEMA DE NAVEGACIÓN · EN ESPERA
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- MAPA GALÁCTICO -->
+  <section id="mapa-galactico" class="pantalla mapa" hidden>
+
+    <div class="espacio-fondo">
+      <div class="estrellas"></div>
+      <div class="nebulosa"></div>
+    </div>
+
+    <header class="encabezado-mapa">
+
+      <p class="etiqueta">
+        SISTEMA DE NAVEGACIÓN · BRY × BLADI
+      </p>
+
+      <h2>MAPA GALÁCTICO</h2>
+
+      <p>
+        Selecciona un destino para comenzar la exploración.
+      </p>
+
+    </header>
+
+    <div class="sistema-planetario">
+
+      <!-- NAVE CENTRAL -->
+      <div class="nave-central">
+        <div class="luz-nave"></div>
+        <span>⌁</span>
+        <p>NAVE CENTRAL</p>
+        <small>UNIDAD B&B · 001</small>
       </div>
 
-      <div class="cortina cortina-izquierda"></div>
-      <div class="cortina cortina-derecha"></div>
+      <!-- DESTINOS -->
+      <button class="destino planeta-1" data-planeta="1">
+        <span class="esfera esfera-1"></span>
+        <strong>DESTINO 01</strong>
+        <small>10 señales desde mi universo</small>
+      </button>
 
-      <div class="contenido-portada">
+      <button class="destino planeta-2" data-planeta="2">
+        <span class="esfera esfera-2"></span>
+        <strong>DESTINO 02</strong>
+        <small>Nuestros recuerdos</small>
+      </button>
 
-        <p class="etiqueta">
-          TRANSMISIÓN PRIVADA · BRY
-        </p>
+      <button class="destino planeta-3" data-planeta="3">
+        <span class="esfera esfera-3"></span>
+        <strong>DESTINO 03</strong>
+        <small>Lo que siento</small>
+      </button>
 
-        <h1>
-          TRES MESES,<br>
-          UN MISMO UNIVERSO
-        </h1>
+      <button class="destino planeta-4" data-planeta="4">
+        <span class="esfera esfera-4"></span>
+        <strong>DESTINO 04</strong>
+        <small>Lo que no has descubierto</small>
+      </button>
 
-        <div class="linea-luminosa"></div>
+      <button class="destino planeta-5" data-planeta="5">
+        <span class="esfera esfera-5"></span>
+        <strong>DESTINO 05</strong>
+        <small>Un día juntos</small>
+      </button>
 
-        <p class="subtitulo">
-          BRY × BLADI
-        </p>
+    </div>
 
-        <p class="identificador">
-          MISSION 06.01.27
-        </p>
+    <!-- ESTACIÓN BLOQUEADA -->
+    <div class="estacion-bloqueada">
 
-        <p class="descripcion">
-          Una expedición especial está esperando ser iniciada.
-        </p>
+      <span>⌑</span>
 
-        <button id="iniciar-expedicion">
-          INICIAR EXPEDICIÓN
-        </button>
+      <p>ESTACIÓN HORIZONTE</p>
 
-        <p class="nota">
-          SISTEMA DE NAVEGACIÓN · EN ESPERA
-        </p>
+      <small>
+        ACCESO RESTRINGIDO
+      </small>
 
-      </div>
-    </section>
+      <small>
+        5 DESTINOS PENDIENTES
+      </small>
 
-  </main>
+    </div>
 
-  <!-- MÚSICA DE LA PORTADA -->
-  <audio id="musica-portada" loop>
-    <source src="portada.mp3" type="audio/mpeg">
-  </audio>
+    <footer class="estado-nave">
+      <span>SEÑAL ESTABLE</span>
+      <span>SECTOR: UNIVERSO B&B</span>
+      <span>ESTADO: EXPLORACIÓN</span>
+    </footer>
 
-  <script src="js/juego.js"></script>
+  </section>
+
+</main>
+
+
+<!-- MÚSICA -->
+<audio id="musica-portada" loop>
+  <source src="portada.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="musica-destino" loop></audio>
+
+
+<!-- SISTEMA -->
+<script src="js/juego.js"></script>
 
 </body>
 </html>
