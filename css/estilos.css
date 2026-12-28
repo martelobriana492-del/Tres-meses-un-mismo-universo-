@@ -739,5 +739,56 @@ h1 {
   .estado-nave {
     gap: 10px;
     font-size: 7px;
+   
+/* MOVIMIENTO DE LOS PLANETAS */
+
+.destino .esfera {
+  animation:
+    flotarPlaneta 5s ease-in-out infinite,
+    brilloPlaneta 7s ease-in-out infinite;
+  background-size: 200% 200%;
+  will-change: transform, background-position;
+}
+
+.planeta-1 .esfera {
+  animation-delay: 0s, 0s;
+}
+
+.planeta-2 .esfera {
+  animation-delay: 1s, 1s;
+}
+
+.planeta-3 .esfera {
+  animation-delay: 2s, 2s;
+}
+
+.planeta-4 .esfera {
+  animation-delay: 1.5s, 1.5s;
+}
+
+.planeta-5 .esfera {
+  animation-delay: 2.5s, 2.5s;
+}
+
+@keyframes flotarPlaneta {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes brilloPlaneta {
+  0%, 100% {
+    background-position: 0% 50%;
+    filter: brightness(0.95);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: brightness(1.2);
+  }
+}
+
   }
 }
