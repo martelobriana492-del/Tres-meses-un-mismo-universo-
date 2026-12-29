@@ -4,19 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030711">
-
   <title>Tres meses, un mismo universo</title>
-
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-
 <body>
-
 <main id="app">
 
   <!-- PORTADA -->
   <section id="portada" class="pantalla portada">
-
     <div class="espacio-fondo">
       <div class="estrellas"></div>
       <div class="nebulosa"></div>
@@ -26,173 +21,17 @@
     <div class="cortina cortina-derecha"></div>
 
     <div class="contenido-portada">
-
-      <p class="etiqueta">
-        TRANSMISIÓN PRIVADA · BRY
-      </p>
-
-      <h1>
-        TRES MESES,<br>
-        UN MISMO UNIVERSO
-      </h1>
-
+      <p class="etiqueta">TRANSMISIÓN PRIVADA · BRY</p>
+      <h1>TRES MESES,<br>UN MISMO UNIVERSO</h1>
       <div class="linea-luminosa"></div>
-
       <p class="subtitulo">BRY × BLADI</p>
-
-      <p class="identificador">
-        MISSION 06.01.27
-      </p>
-
+      <p class="identificador">MISSION 06.01.27</p>
       <p class="descripcion">
         Una expedición especial está esperando ser iniciada.
       </p>
-     <div id="contenido-senales"></div>
-
       <button id="iniciar-expedicion">
         INICIAR EXPEDICIÓN
       </button>
-
-      <p class="nota">
-        SISTEMA DE NAVEGACIÓN · EN ESPERA
-      </p>
-
+      <p class="nota">SISTEMA DE NAVEGACIÓN · EN ESPERA</p>
     </div>
   </section>
-
-
-  <!-- MAPA GALÁCTICO -->
-  <section id="mapa-galactico" class="pantalla mapa" hidden>
-
-    <div class="espacio-fondo">
-      <div class="estrellas"></div>
-      <div class="nebulosa"></div>
-    </div>
-
-    <header class="encabezado-mapa">
-
-      <p class="etiqueta">
-        SISTEMA DE NAVEGACIÓN · BRY × BLADI
-      </p>
-
-      <h2>MAPA GALÁCTICO</h2>
-
-      <p>
-        Selecciona un destino para comenzar la exploración.
-      </p>
-
-    </header>
-
-    <div class="sistema-planetario">
-
-      <!-- NAVE CENTRAL -->
-      <div class="nave-central">
-        <div class="luz-nave"></div>
-        <span>⌁</span>
-        <p>NAVE CENTRAL</p>
-        <small>UNIDAD B&B · 001</small>
-      </div>
-
-      <!-- DESTINOS -->
-      <button class="destino planeta-1" data-planeta="1">
-        <span class="esfera esfera-1"></span>
-        <strong>DESTINO 01</strong>
-        <small>10 señales desde mi universo</small>
-      </button>
-
-      <button class="destino planeta-2" data-planeta="2">
-        <span class="esfera esfera-2"></span>
-        <strong>DESTINO 02</strong>
-        <small>Nuestros recuerdos</small>
-      </button>
-
-      <button class="destino planeta-3" data-planeta="3">
-        <span class="esfera esfera-3"></span>
-        <strong>DESTINO 03</strong>
-        <small>Lo que siento</small>
-      </button>
-
-      <button class="destino planeta-4" data-planeta="4">
-        <span class="esfera esfera-4"></span>
-        <strong>DESTINO 04</strong>
-        <small>Lo que no has descubierto</small>
-      </button>
-
-      <button class="destino planeta-5" data-planeta="5">
-        <span class="esfera esfera-5"></span>
-        <strong>DESTINO 05</strong>
-        <small>Un día juntos</small>
-      </button>
-
-    </div>
-
-    <!-- ESTACIÓN BLOQUEADA -->
-    <div class="estacion-bloqueada">
-
-      <span>⌑</span>
-
-      <p>ESTACIÓN HORIZONTE</p>
-
-      <small>ACCESO RESTRINGIDO</small>
-
-      <small>5 DESTINOS PENDIENTES</small>
-
-    </div>
-
-    <footer class="estado-nave">
-      <span>SEÑAL ESTABLE</span>
-      <span>SECTOR: UNIVERSO B&B</span>
-      <span>ESTADO: EXPLORACIÓN</span>
-    </footer>
-
-  </section>
-
-
-  <!-- PANTALLA DE DESTINO -->
-  <section id="pantalla-destino" class="pantalla destino-pantalla" hidden>
-
-    <div class="espacio-fondo">
-      <div class="estrellas"></div>
-      <div class="nebulosa"></div>
-    </div>
-
-    <div class="contenido-destino">
-
-      <p class="etiqueta" id="numero-destino">
-        DESTINO 01 · SEÑAL DETECTADA
-      </p>
-
-      <h2 id="titulo-destino">
-        NOMBRE DEL DESTINO
-      </h2>
-
-      <div class="linea-luminosa"></div>
-
-      <p id="descripcion-destino">
-        Preparando información del destino...
-      </p>
-
-      <button id="volver-mapa">
-        VOLVER AL MAPA GALÁCTICO
-      </button>
-
-    </div>
-
-  </section>
-
-</main>
-
-
-<!-- MÚSICA -->
-<audio id="musica-portada" loop>
-  <source src="portada.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="musica-destino" loop></audio>
-
-
-<!-- SISTEMA -->
-<script src="js/juego.js"></script>
-
-</body>
-</html>
