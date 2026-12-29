@@ -35,3 +35,123 @@
       <p class="nota">SISTEMA DE NAVEGACIÓN · EN ESPERA</p>
     </div>
   </section>
+   <!-- MAPA GALÁCTICO -->
+  <section id="mapa-galactico" class="pantalla mapa" hidden>
+
+    <div class="espacio-fondo">
+      <div class="estrellas"></div>
+      <div class="nebulosa"></div>
+    </div>
+
+    <header class="encabezado-mapa">
+      <p class="etiqueta">
+        SISTEMA DE NAVEGACIÓN · BRY × BLADI
+      </p>
+      <h2>MAPA GALÁCTICO</h2>
+      <p>Selecciona un destino para comenzar la exploración.</p>
+    </header>
+
+    <div class="sistema-planetario">
+
+      <div class="nave-central">
+        <div class="luz-nave"></div>
+        <span>⌁</span>
+        <p>NAVE CENTRAL</p>
+        <small>UNIDAD B&B · 001</small>
+      </div>
+
+      <button class="destino planeta-1" data-planeta="1">
+        <span class="esfera esfera-1"></span>
+        <strong>DESTINO 01</strong>
+        <small>10 señales desde mi universo</small>
+      </button>
+
+      <button class="destino planeta-2" data-planeta="2">
+        <span class="esfera esfera-2"></span>
+        <strong>DESTINO 02</strong>
+        <small>Nuestros recuerdos</small>
+      </button>
+
+      <button class="destino planeta-3" data-planeta="3">
+        <span class="esfera esfera-3"></span>
+        <strong>DESTINO 03</strong>
+        <small>Lo que siento</small>
+      </button>
+
+      <button class="destino planeta-4" data-planeta="4">
+        <span class="esfera esfera-4"></span>
+        <strong>DESTINO 04</strong>
+        <small>Lo que no has descubierto</small>
+      </button>
+
+      <button class="destino planeta-5" data-planeta="5">
+        <span class="esfera esfera-5"></span>
+        <strong>DESTINO 05</strong>
+        <small>Un día juntos</small>
+      </button>
+
+    </div>
+
+    <div class="estacion-bloqueada">
+      <span>⌑</span>
+      <p>ESTACIÓN HORIZONTE</p>
+      <small>ACCESO RESTRINGIDO</small>
+      <small>5 DESTINOS PENDIENTES</small>
+    </div>
+
+    <footer class="estado-nave">
+      <span>SEÑAL ESTABLE</span>
+      <span>SECTOR: UNIVERSO B&B</span>
+      <span>ESTADO: EXPLORACIÓN</span>
+    </footer>
+
+  </section>
+
+
+  <!-- PANTALLA DE DESTINO -->
+  <section id="pantalla-destino" class="pantalla destino-pantalla" hidden>
+
+    <div class="espacio-fondo">
+      <div class="estrellas"></div>
+      <div class="nebulosa"></div>
+    </div>
+
+    <div class="contenido-destino">
+
+      <p class="etiqueta" id="numero-destino">
+        DESTINO 01 · SEÑAL DETECTADA
+      </p>
+
+      <h2 id="titulo-destino">NOMBRE DEL DESTINO</h2>
+
+      <div class="linea-luminosa"></div>
+
+      <p id="descripcion-destino">
+        Preparando información del destino...
+      </p>
+
+      <div id="contenido-senales"></div>
+
+      <button id="volver-mapa">
+        VOLVER AL MAPA GALÁCTICO
+      </button>
+
+    </div>
+  </section>
+
+</main>
+
+
+<!-- MÚSICA -->
+<audio id="musica-portada" loop>
+  <source src="portada.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="musica-destino" loop></audio>
+
+
+<!-- SISTEMA -->
+<script src="js/juego.js"></script>
+
+</body>
+</html>
