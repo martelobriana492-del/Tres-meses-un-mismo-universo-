@@ -1,4 +1,4 @@
-
+ 
 /* ==========================================
    SISTEMA DE CONTROL DE EXPEDICIÓN
    BRY × BLADI
@@ -70,6 +70,46 @@ const senales = [
 
 
 /* ==========================================
+   OCHO RECUERDOS · PLANETA 02
+========================================== */
+
+const recuerdos = [
+  {
+    titulo: "El día q dijiste q sí",
+    mensaje: "Ese día me puse muy feliz, se me salieron las lágrimas de felicidad."
+  },
+  {
+    titulo: "Nuestras palabras bonitas",
+    mensaje: "Uno de mis recuerdos favoritos es cuando nos decimos cosas muy bonitas."
+  },
+  {
+    titulo: "Una frase q guardo",
+    mensaje: "Nunca olvido cuando me dijiste q rico era sentirse amado por mí."
+  },
+  {
+    titulo: "Amor verdadero y real",
+    mensaje: "Guardo con mucho cariño cuando me dijiste q era tu amor verdadero y real."
+  },
+  {
+    titulo: "El comienzo de nosotros",
+    mensaje: "El día q nos hicimos novios. Un día muy especial para mí."
+  },
+  {
+    titulo: "Volvernos a conocer",
+    mensaje: "Volvernos a conocer. Un recuerdo q también forma parte de nuestra historia."
+  },
+  {
+    titulo: "La primera vez q dijiste amor",
+    mensaje: "Nunca voy a olvidar cuando me dijiste por primera vez «amor» en un audio."
+  },
+  {
+    titulo: "Lo mucho q nos amamos",
+    mensaje: "Lo mucho q nos amamos."
+  }
+];
+
+
+/* ==========================================
    INFORMACIÓN DE LOS DESTINOS
 ========================================== */
 
@@ -81,7 +121,7 @@ const destinos = {
 
   2: {
     titulo: "Nuestros recuerdos",
-    descripcion: "Un archivo de momentos, palabras y recuerdos que forman parte de nuestra historia."
+    descripcion: "Ocho pequeños archivos guardan momentos y palabras q forman parte de nuestra historia."
   },
 
   3: {
@@ -162,12 +202,38 @@ function mostrarSenales() {
 
 
 /* ==========================================
+   MOSTRAR LOS OCHO RECUERDOS
+========================================== */
+
+function mostrarRecuerdos() {
+
+  descripcionDestino.hidden = true;
+
+  contenidoSenales.innerHTML = `
+    <div class="lista-senales">
+      ${recuerdos.map((recuerdo, indice) => `
+        <button class="boton-senal" data-recuerdo="${indice}">
+          <span class="numero-senal">
+            RECUERDO ${String(indice + 1).padStart(2, "0")}
+          </span>
+
+          <strong>${recuerdo.titulo}</strong>
+
+          <span class="indicador-senal">＋</span>
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+
+/* ==========================================
    ABRIR UNA SEÑAL
 ========================================== */
 
 contenidoSenales.addEventListener("click", (evento) => {
 
-  const boton = evento.target.closest(".boton-senal");
+  const boton = evento.target.closest("[data-senal]");
 
   if (!boton) return;
 
@@ -195,13 +261,52 @@ contenidoSenales.addEventListener("click", (evento) => {
 
 
 /* ==========================================
-   REGRESAR A LA LISTA DE SEÑALES
+   ABRIR UN RECUERDO
+========================================== */
+
+contenidoSenales.addEventListener("click", (evento) => {
+
+  const boton = evento.target.closest("[data-recuerdo]");
+
+  if (!boton) return;
+
+  const indice = Number(boton.dataset.recuerdo);
+  const recuerdo = recuerdos[indice];
+
+  if (!recuerdo) return;
+
+  contenidoSenales.innerHTML = `
+    <div class="mensaje-senal">
+
+      <p class="etiqueta">
+        RECUERDO ${String(indice + 1).padStart(2, "0")} · ARCHIVO DESCUBIERTO
+      </p>
+
+      <h3>${recuerdo.titulo}</h3>
+
+      <p class="texto-senal">${recuerdo.mensaje}</p>
+
+      <button id="regresar-recuerdos">
+        VOLVER A LOS RECUERDOS
+      </button>
+
+    </div>
+  `;
+});
+
+
+/* ==========================================
+   REGRESAR A LAS LISTAS
 ========================================== */
 
 contenidoSenales.addEventListener("click", (evento) => {
 
   if (evento.target.id === "regresar-senales") {
     mostrarSenales();
+  }
+
+  if (evento.target.id === "regresar-recuerdos") {
+    mostrarRecuerdos();
   }
 
 });
@@ -233,6 +338,10 @@ botonesPlanetas.forEach((boton) => {
 
     if (numero === "1") {
       mostrarSenales();
+    }
+
+    if (numero === "2") {
+      mostrarRecuerdos();
     }
 
     mapa.hidden = true;
@@ -279,5 +388,6 @@ botonVolver.addEventListener("click", () => {
 
 console.log("SISTEMA B&B: preparado.");
 console.log("SEÑALES DEL PLANETA 01: 10");
+console.log("RECUERDOS DEL PLANETA 02: 8");
 console.log("DESTINOS DISPONIBLES: 5");
 console.log("ESTACIÓN HORIZONTE: BLOQUEADA");
