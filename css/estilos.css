@@ -771,3 +771,488 @@ h1 {
     animation-play-state: running !important;
   }
 }
+
+/* ==========================================
+   DESTINOS · INTERFAZ GALÁCTICA
+========================================== */
+
+.destino-pantalla {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 55px 18px;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      #102744 0%,
+      #071426 45%,
+      #030711 85%
+    );
+}
+
+.contenido-destino {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  animation: aparicion 1s ease both;
+}
+
+.contenido-destino h2 {
+  color: #e5edf8;
+  font-size: clamp(25px, 6vw, 42px);
+  font-weight: 300;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-shadow: 0 0 25px rgba(126, 183, 244, 0.3);
+}
+
+.contenido-destino > p:not(.etiqueta) {
+  color: #aabbd0;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 20px auto;
+}
+
+/* ==========================================
+   LISTA DE SEÑALES
+========================================== */
+
+.lista-senales {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  margin: 35px auto;
+  text-align: left;
+}
+
+/* TARJETAS */
+
+.boton-senal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 75px 1fr 25px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 16px;
+
+  color: #e5edf8;
+  text-align: left;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(25, 49, 78, 0.88),
+      rgba(7, 19, 36, 0.92)
+    );
+
+  border: 1px solid rgba(139, 181, 225, 0.32);
+  border-radius: 8px;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.25),
+    inset 0 0 15px rgba(109, 158, 214, 0.04);
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.boton-senal:hover {
+  border-color: rgba(169, 199, 235, 0.85);
+  background: rgba(35, 65, 101, 0.85);
+  box-shadow: 0 0 20px rgba(105, 166, 230, 0.16);
+}
+
+.boton-senal:active {
+  transform: scale(0.98);
+}
+
+.numero-senal {
+  color: #8eb5df;
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.boton-senal strong {
+  color: #e3edf9;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.indicador-senal {
+  color: #a9c7eb;
+  font-size: 23px;
+  font-weight: 300;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(126, 183, 244, 0.6);
+}
+
+/* ==========================================
+   MENSAJE DE CADA SEÑAL
+========================================== */
+
+.mensaje-senal {
+  width: 100%;
+  margin: 35px auto;
+  padding: 30px 22px;
+
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(34, 69, 108, 0.6),
+      rgba(5, 15, 29, 0.96) 75%
+    );
+
+  border: 1px solid rgba(151, 190, 232, 0.5);
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 35px rgba(72, 133, 196, 0.12),
+    inset 0 0 25px rgba(120, 174, 226, 0.05);
+
+  animation: aparecerMensaje 0.7s ease both;
+}
+
+.mensaje-senal h3 {
+  color: #dceaff;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+.texto-senal {
+  color: #d1dfef;
+  font-size: 15px;
+  line-height: 2;
+  margin: 25px auto;
+  max-width: 520px;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================
+   BOTONES DE NAVEGACIÓN
+========================================== */
+
+#volver-mapa,
+#regresar-senales {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 22px;
+
+  color: #dceaff;
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  background: rgba(35, 65, 101, 0.25);
+  border: 1px solid rgba(169, 199, 235, 0.55);
+  border-radius: 5px;
+
+  transition: 0.3s ease;
+}
+
+#volver-mapa:hover,
+#regresar-senales:hover {
+  background: rgba(80, 126, 180, 0.25);
+  box-shadow: 0 0 20px rgba(105, 166, 230, 0.25);
+}
+
+#volver-mapa:active,
+#regresar-senales:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   ANIMACIONES
+========================================== */
+
+@keyframes aparecerMensaje {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   ADAPTACIÓN A CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+  .destino-pantalla {
+    padding: 40px 15px;
+  }
+
+  .contenido-destino h2 {
+    font-size: 27px;
+    letter-spacing: 1px;
+  }
+
+  .lista-senales {
+    gap: 11px;
+    margin-top: 28px;
+  }
+
+  .boton-senal {
+    grid-template-columns: 67px 1fr 22px;
+    gap: 7px;
+    min-height: 65px;
+    padding: 12px 10px;
+  }
+
+  .numero-senal {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .boton-senal strong {
+    font-size: 12px;
+  }
+
+  .indicador-senal {
+    font-size: 21px;
+  }
+
+  .mensaje-senal {
+    padding: 25px 17px;
+  }
+
+  .mensaje-senal h3 {
+    font-size: 20px;
+  }
+
+  .texto-senal {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  #volver-mapa,
+  #regresar-senales {
+    max-width: 100%;
+    padding: 14px 15px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+/   color: #e5edf8;
+  text-align: left;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(25, 49, 78, 0.88),
+      rgba(7, 19, 36, 0.92)
+    );
+
+  border: 1px solid rgba(139, 181, 225, 0.32);
+  border-radius: 8px;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.25),
+    inset 0 0 15px rgba(109, 158, 214, 0.04);
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.boton-senal:hover {
+  border-color: rgba(169, 199, 235, 0.85);
+  background: rgba(35, 65, 101, 0.85);
+  box-shadow: 0 0 20px rgba(105, 166, 230, 0.16);
+}
+
+.boton-senal:active {
+  transform: scale(0.98);
+}
+
+.numero-senal {
+  color: #8eb5df;
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.boton-senal strong {
+  color: #e3edf9;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.indicador-senal {
+  color: #a9c7eb;
+  font-size: 23px;
+  font-weight: 300;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(126, 183, 244, 0.6);
+}
+
+/* ==========================================
+   MENSAJE DE CADA SEÑAL
+========================================== */
+
+.mensaje-senal {
+  width: 100%;
+  margin: 35px auto;
+  padding: 30px 22px;
+
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(34, 69, 108, 0.6),
+      rgba(5, 15, 29, 0.96) 75%
+    );
+
+  border: 1px solid rgba(151, 190, 232, 0.5);
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 35px rgba(72, 133, 196, 0.12),
+    inset 0 0 25px rgba(120, 174, 226, 0.05);
+
+  animation: aparecerMensaje 0.7s ease both;
+}
+
+.mensaje-senal h3 {
+  color: #dceaff;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+.texto-senal {
+  color: #d1dfef;
+  font-size: 15px;
+  line-height: 2;
+  margin: 25px auto;
+  max-width: 520px;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================
+   BOTONES DE NAVEGACIÓN
+========================================== */
+
+#volver-mapa,
+#regresar-senales {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 22px;
+
+  color: #dceaff;
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  background: rgba(35, 65, 101, 0.25);
+  border: 1px solid rgba(169, 199, 235, 0.55);
+  border-radius: 5px;
+
+  transition: 0.3s ease;
+}
+
+#volver-mapa:hover,
+#regresar-senales:hover {
+  background: rgba(80, 126, 180, 0.25);
+  box-shadow: 0 0 20px rgba(105, 166, 230, 0.25);
+}
+
+#volver-mapa:active,
+#regresar-senales:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   ANIMACIONES
+========================================== */
+
+@keyframes aparecerMensaje {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   ADAPTACIÓN A CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+  .destino-pantalla {
+    padding: 40px 15px;
+  }
+
+  .contenido-destino h2 {
+    font-size: 27px;
+    letter-spacing: 1px;
+  }
+
+  .lista-senales {
+    gap: 11px;
+    margin-top: 28px;
+  }
+
+  .boton-senal {
+    grid-template-columns: 67px 1fr 22px;
+    gap: 7px;
+    min-height: 65px;
+    padding: 12px 10px;
+  }
+
+  .numero-senal {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .boton-senal strong {
+    font-size: 12px;
+  }
+
+  .indicador-senal {
+    font-size: 21px;
+  }
+
+  .mensaje-senal {
+    padding: 25px 17px;
+  }
+
+  .mensaje-senal h3 {
+    font-size: 20px;
+  }
+
+  .texto-senal {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  #volver-mapa,
+  #regresar-senales {
+    max-width: 100%;
+    padding: 14px 15px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
