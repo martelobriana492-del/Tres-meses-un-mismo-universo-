@@ -1254,4 +1254,20 @@ h1 {
     font-size: 9px;
     letter-spacing: 1px;
   }
+}button {
+  background: rgba(10, 25, 48, 0.85);
+  color: #c9ddf5;
+  border: 1px solid #718eae;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: rgba(75, 115, 160, 0.25);
+  border-color: #b8d5f5;
 }
