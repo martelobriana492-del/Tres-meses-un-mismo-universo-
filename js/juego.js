@@ -66,7 +66,8 @@ function detenerMusicaDestino() {
   musicaDestino.currentTime = 0;
 }
 
-function cambiarMusicaPlaneta(numero) {
+function detenerMusicaPortada(); 
+ cambiarMusicaPlaneta(numero) {
   detenerMusicaDestino();
 
   musicaDestino.src =
