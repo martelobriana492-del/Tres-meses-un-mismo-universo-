@@ -1069,3 +1069,10 @@ button:hover {
   background: rgba(75, 115, 160, 0.25);
   border-color: #b8d5f5;
 }
+
+/* CONTROL DE PANTALLAS */
+
+[hidden] {
+  display: none !important;
+}
+
