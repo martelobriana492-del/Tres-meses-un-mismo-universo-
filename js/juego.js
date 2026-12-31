@@ -16,9 +16,68 @@ const descripcionDestino = document.getElementById("descripcion-destino");
 const contenidoSenales = document.getElementById("contenido-senales");
 
 const botonVolver = document.getElementById("volver-mapa");
+
 const musicaPortada = document.getElementById("musica-portada");
+const musicaDestino = document.getElementById("musica-destino");
 
 let expedicionIniciada = false;
+
+const carpetaAudio = "./audio/";
+
+/* ==========================================
+   SISTEMA DE AUDIO · 14 ARCHIVOS
+========================================== */
+
+const sonidos = {
+  transmision: new Audio(carpetaAudio + "transmision.mp3"),
+  cortina: new Audio(carpetaAudio + "cortina.mp3"),
+  portal: new Audio(carpetaAudio + "portal.mp3"),
+  interfaz: new Audio(carpetaAudio + "interfaz.mp3"),
+  alerta: new Audio(carpetaAudio + "alerta.mp3"),
+  escaneo: new Audio(carpetaAudio + "escaneo.mp3"),
+  descubrimiento: new Audio(carpetaAudio + "descubrimiento.mp3"),
+  estacion: new Audio(carpetaAudio + "estacion.mp3")
+};
+
+Object.values(sonidos).forEach(sonido => {
+  sonido.preload = "auto";
+});
+
+function reproducirSonido(nombre) {
+  const sonido = sonidos[nombre];
+
+  if (!sonido) return;
+
+  sonido.pause();
+  sonido.currentTime = 0;
+
+  sonido.play().catch(error => {
+    console.log("No se pudo reproducir el efecto:", nombre, error);
+  });
+}
+
+function detenerMusicaPortada() {
+  musicaPortada.pause();
+  musicaPortada.currentTime = 0;
+}
+
+function detenerMusicaDestino() {
+  musicaDestino.pause();
+  musicaDestino.currentTime = 0;
+}
+
+function cambiarMusicaPlaneta(numero) {
+  detenerMusicaDestino();
+
+  musicaDestino.src =
+    carpetaAudio + "planeta" + numero + ".mp3";
+
+  musicaDestino.load();
+
+  musicaDestino.play().catch(() => {
+    console.log("La música del planeta necesita activarse nuevamente.");
+  });
+}
 
 
 /* ==========================================
@@ -212,17 +271,21 @@ botonIniciar.addEventListener("click", async () => {
 
   expedicionIniciada = true;
 
-  if (musicaPortada) {
-    try {
-      await musicaPortada.play();
-    } catch (error) {
-      console.log("La música necesita activarse manualmente.");
-    }
+  reproducirSonido("transmision");
+  reproducirSonido("cortina");
+
+  try {
+    await musicaPortada.play();
+  } catch (error) {
+    console.log("La música de portada necesita activarse manualmente.");
   }
 
   portada.style.opacity = "0";
 
   setTimeout(() => {
+
+    detenerMusicaPortada();
+
     portada.hidden = true;
     mapa.hidden = false;
     mapa.style.opacity = "0";
@@ -233,6 +296,7 @@ botonIniciar.addEventListener("click", async () => {
     });
 
     window.scrollTo(0, 0);
+
   }, 900);
 
 });
@@ -379,6 +443,8 @@ contenidoSenales.addEventListener("click", (evento) => {
 
   if (!senal) return;
 
+  reproducirSonido("descubrimiento");
+
   contenidoSenales.innerHTML = `
     <div class="mensaje-senal">
 
@@ -413,6 +479,8 @@ contenidoSenales.addEventListener("click", (evento) => {
   const recuerdo = recuerdos[indice];
 
   if (!recuerdo) return;
+
+  reproducirSonido("descubrimiento");
 
   contenidoSenales.innerHTML = `
     <div class="mensaje-senal">
@@ -449,6 +517,8 @@ contenidoSenales.addEventListener("click", (evento) => {
 
   if (!secreto) return;
 
+  reproducirSonido("descubrimiento");
+
   contenidoSenales.innerHTML = `
     <div class="mensaje-senal">
 
@@ -475,19 +545,23 @@ contenidoSenales.addEventListener("click", (evento) => {
 
 contenidoSenales.addEventListener("click", (evento) => {
 
-  if (evento.target.id === "regresar-senales") {
+  if (evento.target.closest("#regresar-senales")) {
+    reproducirSonido("interfaz");
     mostrarSenales();
   }
 
-  if (evento.target.id === "regresar-recuerdos") {
+  if (evento.target.closest("#regresar-recuerdos")) {
+    reproducirSonido("interfaz");
     mostrarRecuerdos();
   }
 
-  if (evento.target.id === "regresar-carta") {
+  if (evento.target.closest("#regresar-carta")) {
+    reproducirSonido("interfaz");
     mostrarCarta();
   }
 
-  if (evento.target.id === "regresar-secretos") {
+  if (evento.target.closest("#regresar-secretos")) {
+    reproducirSonido("interfaz");
     mostrarSecretos();
   }
 
@@ -508,6 +582,11 @@ botonesPlanetas.forEach((boton) => {
     const destino = destinos[numero];
 
     if (!destino) return;
+
+    reproducirSonido("portal");
+    reproducirSonido("escaneo");
+
+    cambiarMusicaPlaneta(numero);
 
     numeroDestino.textContent =
       "DESTINO 0" + numero + " · SEÑAL DETECTADA";
@@ -552,10 +631,27 @@ botonesPlanetas.forEach((boton) => {
 
 
 /* ==========================================
+   ESTACIÓN HORIZONTE
+========================================== */
+
+const estacionBloqueada = document.querySelector(".estacion-bloqueada");
+
+if (estacionBloqueada) {
+  estacionBloqueada.addEventListener("click", () => {
+    reproducirSonido("estacion");
+    reproducirSonido("alerta");
+  });
+}
+
+
+/* ==========================================
    VOLVER AL MAPA
 ========================================== */
 
 botonVolver.addEventListener("click", () => {
+
+  detenerMusicaDestino();
+  reproducirSonido("interfaz");
 
   pantallaDestino.hidden = true;
   mapa.hidden = false;
@@ -577,6 +673,7 @@ botonVolver.addEventListener("click", () => {
 ========================================== */
 
 console.log("SISTEMA B&B: preparado.");
+console.log("SISTEMA DE AUDIO: 14 ARCHIVOS CONFIGURADOS.");
 console.log("SEÑALES DEL PLANETA 01: 10");
 console.log("RECUERDOS DEL PLANETA 02: 8");
 console.log("CARTA DEL PLANETA 03: INCORPORADA");
