@@ -131,6 +131,46 @@ const carta = [
 
 
 /* ==========================================
+   OCHO SECRETOS · PLANETA 04
+========================================== */
+
+const secretos = [
+  {
+    titulo: "Algo q no siempre digo",
+    mensaje: "Hay muchas cosas q siento por ti q a veces no sé cómo expresar, pero eso no significa q no las sienta."
+  },
+  {
+    titulo: "Cuando te extraño",
+    mensaje: "Cuando te extraño, simplemente me pongo a pensar en ti y en lo mucho q me gustaría tenerte cerquita."
+  },
+  {
+    titulo: "Algo q me enamora",
+    mensaje: "Tu atención. Me encanta q estés pendiente de mí y q me hagas sentir q soy importante para ti."
+  },
+  {
+    titulo: "Un miedo q tengo",
+    mensaje: "Me da miedo q algún día se acabe el amor q sentimos, porque de verdad no quisiera perder algo tan bonito como lo nuestro."
+  },
+  {
+    titulo: "Lo q sueño contigo",
+    mensaje: "Quiero cumplir todos mis sueños contigo, compartir muchísimas cosas y poder vivir juntos todo eso q tantas veces imagino."
+  },
+  {
+    titulo: "Cuando recibo un mensaje tuyo",
+    mensaje: "Me alegro. Siempre es bonito saber de ti y encontrar un mensajito tuyo."
+  },
+  {
+    titulo: "Algo q quiero q recuerdes",
+    mensaje: "Quiero q nunca olvides q mi amor por ti es muy sincero y real. Todo lo q siento por ti nace de verdad y quiero seguir demostrándotelo."
+  },
+  {
+    titulo: "Un secreto más",
+    mensaje: "Hay sentimientos q no siempre sé explicar con palabras, pero espero q nunca tengas dudas de lo mucho q te amo."
+  }
+];
+
+
+/* ==========================================
    INFORMACIÓN DE LOS DESTINOS
 ========================================== */
 
@@ -152,7 +192,7 @@ const destinos = {
 
   4: {
     titulo: "Lo que no has descubierto",
-    descripcion: "Existen pequeños detalles de mi mundo que todavía quiero compartir contigo."
+    descripcion: "Ocho archivos privados guardan pequeños secretos de mi corazón."
   },
 
   5: {
@@ -295,6 +335,36 @@ function mostrarCarta() {
 
 
 /* ==========================================
+   MOSTRAR LOS OCHO SECRETOS · PLANETA 04
+========================================== */
+
+function mostrarSecretos() {
+
+  descripcionDestino.hidden = true;
+
+  contenidoSenales.innerHTML = `
+    <div class="lista-senales">
+
+      ${secretos.map((secreto, indice) => `
+        <button class="boton-senal" data-secreto="${indice}">
+
+          <span class="numero-senal">
+            ARCHIVO PRIVADO ${String(indice + 1).padStart(2, "0")}
+          </span>
+
+          <strong>${secreto.titulo}</strong>
+
+          <span class="indicador-senal">＋</span>
+
+        </button>
+      `).join("")}
+
+    </div>
+  `;
+}
+
+
+/* ==========================================
    ABRIR UNA SEÑAL
 ========================================== */
 
@@ -311,6 +381,7 @@ contenidoSenales.addEventListener("click", (evento) => {
 
   contenidoSenales.innerHTML = `
     <div class="mensaje-senal">
+
       <p class="etiqueta">
         SEÑAL ${String(indice + 1).padStart(2, "0")} · DESCUBIERTA
       </p>
@@ -322,6 +393,7 @@ contenidoSenales.addEventListener("click", (evento) => {
       <button id="regresar-senales">
         VOLVER A LAS SEÑALES
       </button>
+
     </div>
   `;
 });
@@ -363,6 +435,41 @@ contenidoSenales.addEventListener("click", (evento) => {
 
 
 /* ==========================================
+   ABRIR UN SECRETO
+========================================== */
+
+contenidoSenales.addEventListener("click", (evento) => {
+
+  const boton = evento.target.closest("[data-secreto]");
+
+  if (!boton) return;
+
+  const indice = Number(boton.dataset.secreto);
+  const secreto = secretos[indice];
+
+  if (!secreto) return;
+
+  contenidoSenales.innerHTML = `
+    <div class="mensaje-senal">
+
+      <p class="etiqueta">
+        ARCHIVO PRIVADO ${String(indice + 1).padStart(2, "0")} · DESCIFRADO
+      </p>
+
+      <h3>${secreto.titulo}</h3>
+
+      <p class="texto-senal">${secreto.mensaje}</p>
+
+      <button id="regresar-secretos">
+        VOLVER A LOS ARCHIVOS
+      </button>
+
+    </div>
+  `;
+});
+
+
+/* ==========================================
    REGRESAR A LAS LISTAS
 ========================================== */
 
@@ -378,6 +485,10 @@ contenidoSenales.addEventListener("click", (evento) => {
 
   if (evento.target.id === "regresar-carta") {
     mostrarCarta();
+  }
+
+  if (evento.target.id === "regresar-secretos") {
+    mostrarSecretos();
   }
 
 });
@@ -417,6 +528,10 @@ botonesPlanetas.forEach((boton) => {
 
     if (numero === "3") {
       mostrarCarta();
+    }
+
+    if (numero === "4") {
+      mostrarSecretos();
     }
 
     mapa.hidden = true;
@@ -465,5 +580,6 @@ console.log("SISTEMA B&B: preparado.");
 console.log("SEÑALES DEL PLANETA 01: 10");
 console.log("RECUERDOS DEL PLANETA 02: 8");
 console.log("CARTA DEL PLANETA 03: INCORPORADA");
+console.log("SECRETOS DEL PLANETA 04: 8");
 console.log("DESTINOS DISPONIBLES: 5");
 console.log("ESTACIÓN HORIZONTE: BLOQUEADA");
