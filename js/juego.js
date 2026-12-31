@@ -62,6 +62,7 @@ function detenerMusicaPortada() {
 }
 
 function detenerMusicaDestino() {
+ musicaPortada.play().catch(() => {});
   musicaDestino.pause();
   musicaDestino.currentTime = 0;
 }
