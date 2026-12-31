@@ -1076,3 +1076,106 @@ button:hover {
   display: none !important;
 }
 
+/* ==========================================
+   CORRECCIÓN FINAL DEL MAPA GALÁCTICO
+   BRY × BLADI
+========================================== */
+
+@media (max-width: 600px) {
+
+  .mapa {
+    width: 100%;
+    min-height: 100svh;
+    padding: 35px 12px 30px;
+    overflow: hidden;
+  }
+
+  .sistema-planetario {
+    width: 100%;
+    max-width: 420px;
+    height: 530px;
+    margin: 25px auto 15px;
+  }
+
+  .sistema-planetario::before {
+    width: 260px;
+    height: 260px;
+  }
+
+  .sistema-planetario::after {
+    width: 390px;
+    height: 390px;
+  }
+
+  .destino {
+    min-width: 95px;
+    gap: 7px;
+  }
+
+  .destino strong {
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .destino small {
+    max-width: 100px;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .esfera {
+    width: 65px;
+    height: 65px;
+  }
+
+  .planeta-1 {
+    left: 50%;
+    top: 0;
+  }
+
+  .planeta-2 {
+    right: 0;
+    top: 27%;
+  }
+
+  .planeta-3 {
+    right: 3%;
+    bottom: 0;
+  }
+
+  .planeta-4 {
+    left: 3%;
+    bottom: 0;
+  }
+
+  .planeta-5 {
+    left: 0;
+    top: 27%;
+  }
+
+  .nave-central {
+    width: 105px;
+    height: 105px;
+  }
+
+  .estacion-bloqueada {
+    position: relative;
+    display: block;
+    width: min(230px, 85%);
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 150px;
+    flex: none;
+    margin: 18px auto;
+    padding: 14px;
+    overflow: hidden;
+  }
+
+  .estado-nave {
+    position: relative;
+    z-index: 5;
+    padding: 15px 5px;
+  }
+}
+
+
