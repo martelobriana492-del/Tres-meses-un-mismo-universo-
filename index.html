@@ -1,4 +1,5 @@
- <!DOCTYPE html>
+ 
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -35,7 +36,8 @@
       <p class="nota">SISTEMA DE NAVEGACIÓN · EN ESPERA</p>
     </div>
   </section>
-   <!-- MAPA GALÁCTICO -->
+
+  <!-- MAPA GALÁCTICO -->
   <section id="mapa-galactico" class="pantalla mapa" hidden>
 
     <div class="espacio-fondo">
@@ -107,7 +109,6 @@
 
   </section>
 
-
   <!-- PANTALLA DE DESTINO -->
   <section id="pantalla-destino" class="pantalla destino-pantalla" hidden>
 
@@ -141,17 +142,15 @@
 
 </main>
 
-
-<!-- MÚSICA -->
-<audio id="musica-portada" loop>
-  <source src="portada.mp3" type="audio/mpeg">
+<!-- SISTEMA DE AUDIO -->
+<audio id="musica-portada" loop preload="auto">
+  <source src="./audio/portada.mp3" type="audio/mpeg">
 </audio>
 
-<audio id="musica-destino" loop></audio>
-
+<audio id="musica-destino" loop preload="auto"></audio>
 
 <!-- SISTEMA -->
-<script src="js/juego.js"></script>
+<script src="./js/juego.js"></script>
 
 </body>
 </html>
