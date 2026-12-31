@@ -110,6 +110,27 @@ const recuerdos = [
 
 
 /* ==========================================
+   CARTA · PLANETA 03
+========================================== */
+
+const carta = [
+  "No sé en q momento te convertiste en alguien tan importante para mí. Solo sé q, desde q llegaste, mis días tienen algo diferente. Ya no me siento sola en las noches y tengo a alguien con quien compartir mis pensamientos, mis alegrías y todos esos sentimientos q a veces no sé cómo explicar.",
+
+  "A veces me pongo a pensar en cómo empezó todo y me parece increíble q alguien con quien antes apenas hablaba terminara convirtiéndose en una de las personas más especiales de mi vida. Si pudiera volver a ese comienzo, volvería a conocerte, volvería a hablar contigo y volvería a elegir cada pequeño momento q nos trajo hasta aquí.",
+
+  "Quiero q sepas q me haces muy feliz. Me encanta sentir q tengo a alguien q me ama de una manera tan bonita, alguien q me hace sentir especial sin tener q pedirlo, alguien con quien puedo ser yo misma y q consigue sacarme una sonrisa incluso en los días más simples.",
+
+  "No quiero q pienses q no valoro las pequeñas cosas, porque son precisamente esas las q más guardo. Tus mensajes, tus palabras, tus ocurrencias, la manera en q me buscas y cada vez q me recuerdas lo mucho q me amas. Quizás para ti sean detalles pequeños, pero para mí significan muchísimo.",
+
+  "Muchas veces me imagino cómo sería nuestro futuro. Pienso en todas las cosas q todavía nos quedan por vivir, en los momentos q algún día podremos compartir y en lo bonito q sería mirar atrás y recordar q todo comenzó con dos personas q poco a poco fueron encontrando algo tan especial en la otra.",
+
+  "No sé qué nos espera más adelante, pero sí sé q quiero seguir construyendo recuerdos contigo. Quiero seguir conociéndote, aprendiendo de ti, acompañándote y demostrándote q mi amor por ti es real.",
+
+  "Gracias por llegar a mi vida y por hacerme tan feliz. No sabes lo mucho q significas para mí y lo bonito q es tenerte. De verdad espero q podamos seguir compartiendo muchísimos momentos juntos, porque no me canso de tenerte en mi vida."
+];
+
+
+/* ==========================================
    INFORMACIÓN DE LOS DESTINOS
 ========================================== */
 
@@ -126,7 +147,7 @@ const destinos = {
 
   3: {
     titulo: "Lo que siento",
-    descripcion: "Hay cosas que quiero decirte y que merecen un lugar especial dentro de nuestro universo."
+    descripcion: "Hay cosas q quiero decirte y q merecen un lugar especial dentro de nuestro universo."
   },
 
   4: {
@@ -228,6 +249,52 @@ function mostrarRecuerdos() {
 
 
 /* ==========================================
+   MOSTRAR CARTA · PLANETA 03
+========================================== */
+
+function mostrarCarta() {
+
+  descripcionDestino.hidden = true;
+
+  contenidoSenales.innerHTML = `
+    <div class="mensaje-senal">
+
+      <p class="etiqueta">
+        TRANSMISIÓN PRIVADA · BRY
+      </p>
+
+      <h3>Una transmisión desde mi corazón</h3>
+
+      <p class="texto-senal" style="text-align:center;">
+        Para Bladi, de Bry. ✡️
+      </p>
+
+      <div class="cuerpo-carta">
+        ${carta.map(parrafo => `
+          <p class="texto-senal">${parrafo}</p>
+        `).join("")}
+      </div>
+
+      <h3>Te amo muchísimo, Bladi. 🖤</h3>
+
+      <p class="texto-senal" style="text-align:center;">
+        Hoy, mañana y en todos los capítulos q todavía nos faltan por escribir.
+      </p>
+
+      <p class="etiqueta" style="text-align:center;">
+        CON TODO MI AMOR, BRY. ✡️
+      </p>
+
+      <button id="regresar-carta">
+        VOLVER AL PLANETA
+      </button>
+
+    </div>
+  `;
+}
+
+
+/* ==========================================
    ABRIR UNA SEÑAL
 ========================================== */
 
@@ -309,6 +376,10 @@ contenidoSenales.addEventListener("click", (evento) => {
     mostrarRecuerdos();
   }
 
+  if (evento.target.id === "regresar-carta") {
+    mostrarCarta();
+  }
+
 });
 
 
@@ -342,6 +413,10 @@ botonesPlanetas.forEach((boton) => {
 
     if (numero === "2") {
       mostrarRecuerdos();
+    }
+
+    if (numero === "3") {
+      mostrarCarta();
     }
 
     mapa.hidden = true;
@@ -389,5 +464,6 @@ botonVolver.addEventListener("click", () => {
 console.log("SISTEMA B&B: preparado.");
 console.log("SEÑALES DEL PLANETA 01: 10");
 console.log("RECUERDOS DEL PLANETA 02: 8");
+console.log("CARTA DEL PLANETA 03: INCORPORADA");
 console.log("DESTINOS DISPONIBLES: 5");
 console.log("ESTACIÓN HORIZONTE: BLOQUEADA");
