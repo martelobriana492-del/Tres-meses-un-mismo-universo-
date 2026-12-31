@@ -266,52 +266,62 @@ const destinos = {
   }
 };
 
-
+ 
 /* ==========================================
-   INICIAR EXPEDICIÓN
+   INICIAR EXPEDICIÓN · SISTEMA CORREGIDO
 ========================================== */
 
-if (botonIniciar && portada && mapa) {
+function iniciarExpedicion() {
 
-  botonIniciar.addEventListener("click", async () => {
+  if (expedicionIniciada) return;
 
-    if (expedicionIniciada) return;
+  expedicionIniciada = true;
 
-    expedicionIniciada = true;
+  console.log("INICIANDO EXPEDICIÓN...");
 
-    reproducirSonido("transmision");
-    reproducirSonido("cortina");
+  reproducirSonido("transmision");
+  reproducirSonido("cortina");
 
-    if (musicaPortada) {
-      try {
-        await musicaPortada.play();
-      } catch (error) {
-        console.log("La música de portada necesita activarse manualmente.");
-      }
-    }
+  // La música no debe detener la transición
+  if (musicaPortada) {
+    musicaPortada.play().catch(() => {
+      console.log("Audio de portada no disponible.");
+    });
+  }
 
-    portada.style.opacity = "0";
+  portada.style.transition = "opacity 0.9s ease";
+  portada.style.opacity = "0";
+  portada.style.pointerEvents = "none";
 
-    setTimeout(() => {
+  setTimeout(() => {
 
-      detenerMusicaPortada();
+    detenerMusicaPortada();
 
-      portada.hidden = true;
-      mapa.hidden = false;
-      mapa.style.opacity = "0";
+    portada.hidden = true;
+    portada.style.display = "none";
 
-      requestAnimationFrame(() => {
-        mapa.style.transition = "opacity 1.5s ease";
-        mapa.style.opacity = "1";
-      });
+    mapa.hidden = false;
+    mapa.style.display = "flex";
+    mapa.style.opacity = "0";
+    mapa.style.transition = "opacity 1.5s ease";
 
-      window.scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      mapa.style.opacity = "1";
+    });
 
-    }, 900);
+    window.scrollTo(0, 0);
 
-  });
+    console.log("EXPEDICIÓN INICIADA CORRECTAMENTE.");
 
+  }, 900);
 }
+
+if (botonIniciar) {
+  botonIniciar.addEventListener("click", iniciarExpedicion);
+} else {
+  console.error("ERROR: No se encontró el botón iniciar-expedicion.");
+}
+
 
 
 /* ==========================================
