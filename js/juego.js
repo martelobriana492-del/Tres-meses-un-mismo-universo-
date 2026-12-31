@@ -75,7 +75,7 @@ const senales = [
 
 const recuerdos = [
   {
-    titulo: "El día q dijiste q sí",
+    titulo: titulo: "El día q Bladi me pidió q fuera su novia",
     mensaje: "Ese día me puse muy feliz, se me salieron las lágrimas de felicidad."
   },
   {
