@@ -25,7 +25,7 @@ let expedicionIniciada = false;
 const carpetaAudio = "./audio/";
 
 /* ==========================================
-   SISTEMA DE AUDIO · 14 ARCHIVOS
+   SISTEMA DE AUDIO
 ========================================== */
 
 const sonidos = {
@@ -57,18 +57,22 @@ function reproducirSonido(nombre) {
 }
 
 function detenerMusicaPortada() {
+  if (!musicaPortada) return;
+
   musicaPortada.pause();
   musicaPortada.currentTime = 0;
 }
 
 function detenerMusicaDestino() {
- musicaPortada.play().catch(() => {});
+  if (!musicaDestino) return;
+
   musicaDestino.pause();
   musicaDestino.currentTime = 0;
 }
 
-function detenerMusicaPortada(); 
- cambiarMusicaPlaneta(numero) {
+function cambiarMusicaPlaneta(numero) {
+  if (!musicaDestino) return;
+
   detenerMusicaDestino();
 
   musicaDestino.src =
@@ -267,41 +271,47 @@ const destinos = {
    INICIAR EXPEDICIÓN
 ========================================== */
 
-botonIniciar.addEventListener("click", async () => {
+if (botonIniciar && portada && mapa) {
 
-  if (expedicionIniciada) return;
+  botonIniciar.addEventListener("click", async () => {
 
-  expedicionIniciada = true;
+    if (expedicionIniciada) return;
 
-  reproducirSonido("transmision");
-  reproducirSonido("cortina");
+    expedicionIniciada = true;
 
-  try {
-    await musicaPortada.play();
-  } catch (error) {
-    console.log("La música de portada necesita activarse manualmente.");
-  }
+    reproducirSonido("transmision");
+    reproducirSonido("cortina");
 
-  portada.style.opacity = "0";
+    if (musicaPortada) {
+      try {
+        await musicaPortada.play();
+      } catch (error) {
+        console.log("La música de portada necesita activarse manualmente.");
+      }
+    }
 
-  setTimeout(() => {
+    portada.style.opacity = "0";
 
-    detenerMusicaPortada();
+    setTimeout(() => {
 
-    portada.hidden = true;
-    mapa.hidden = false;
-    mapa.style.opacity = "0";
+      detenerMusicaPortada();
 
-    requestAnimationFrame(() => {
-      mapa.style.transition = "opacity 1.5s ease";
-      mapa.style.opacity = "1";
-    });
+      portada.hidden = true;
+      mapa.hidden = false;
+      mapa.style.opacity = "0";
 
-    window.scrollTo(0, 0);
+      requestAnimationFrame(() => {
+        mapa.style.transition = "opacity 1.5s ease";
+        mapa.style.opacity = "1";
+      });
 
-  }, 900);
+      window.scrollTo(0, 0);
 
-});
+    }, 900);
+
+  });
+
+}
 
 
 /* ==========================================
@@ -319,7 +329,9 @@ function mostrarSenales() {
           <span class="numero-senal">
             SEÑAL ${String(indice + 1).padStart(2, "0")}
           </span>
+
           <strong>${senal.titulo}</strong>
+
           <span class="indicador-senal">＋</span>
         </button>
       `).join("")}
@@ -434,140 +446,144 @@ function mostrarSecretos() {
    ABRIR UNA SEÑAL
 ========================================== */
 
-contenidoSenales.addEventListener("click", (evento) => {
+if (contenidoSenales) {
 
-  const boton = evento.target.closest("[data-senal]");
+  contenidoSenales.addEventListener("click", (evento) => {
 
-  if (!boton) return;
+    const boton = evento.target.closest("[data-senal]");
 
-  const indice = Number(boton.dataset.senal);
-  const senal = senales[indice];
+    if (!boton) return;
 
-  if (!senal) return;
+    const indice = Number(boton.dataset.senal);
+    const senal = senales[indice];
 
-  reproducirSonido("descubrimiento");
+    if (!senal) return;
 
-  contenidoSenales.innerHTML = `
-    <div class="mensaje-senal">
+    reproducirSonido("descubrimiento");
 
-      <p class="etiqueta">
-        SEÑAL ${String(indice + 1).padStart(2, "0")} · DESCUBIERTA
-      </p>
+    contenidoSenales.innerHTML = `
+      <div class="mensaje-senal">
 
-      <h3>${senal.titulo}</h3>
+        <p class="etiqueta">
+          SEÑAL ${String(indice + 1).padStart(2, "0")} · DESCUBIERTA
+        </p>
 
-      <p class="texto-senal">${senal.mensaje}</p>
+        <h3>${senal.titulo}</h3>
 
-      <button id="regresar-senales">
-        VOLVER A LAS SEÑALES
-      </button>
+        <p class="texto-senal">${senal.mensaje}</p>
 
-    </div>
-  `;
-});
+        <button id="regresar-senales">
+          VOLVER A LAS SEÑALES
+        </button>
 
-
-/* ==========================================
-   ABRIR UN RECUERDO
-========================================== */
-
-contenidoSenales.addEventListener("click", (evento) => {
-
-  const boton = evento.target.closest("[data-recuerdo]");
-
-  if (!boton) return;
-
-  const indice = Number(boton.dataset.recuerdo);
-  const recuerdo = recuerdos[indice];
-
-  if (!recuerdo) return;
-
-  reproducirSonido("descubrimiento");
-
-  contenidoSenales.innerHTML = `
-    <div class="mensaje-senal">
-
-      <p class="etiqueta">
-        RECUERDO ${String(indice + 1).padStart(2, "0")} · ARCHIVO DESCUBIERTO
-      </p>
-
-      <h3>${recuerdo.titulo}</h3>
-
-      <p class="texto-senal">${recuerdo.mensaje}</p>
-
-      <button id="regresar-recuerdos">
-        VOLVER A LOS RECUERDOS
-      </button>
-
-    </div>
-  `;
-});
+      </div>
+    `;
+  });
 
 
-/* ==========================================
-   ABRIR UN SECRETO
-========================================== */
+  /* ==========================================
+     ABRIR UN RECUERDO
+  ========================================== */
 
-contenidoSenales.addEventListener("click", (evento) => {
+  contenidoSenales.addEventListener("click", (evento) => {
 
-  const boton = evento.target.closest("[data-secreto]");
+    const boton = evento.target.closest("[data-recuerdo]");
 
-  if (!boton) return;
+    if (!boton) return;
 
-  const indice = Number(boton.dataset.secreto);
-  const secreto = secretos[indice];
+    const indice = Number(boton.dataset.recuerdo);
+    const recuerdo = recuerdos[indice];
 
-  if (!secreto) return;
+    if (!recuerdo) return;
 
-  reproducirSonido("descubrimiento");
+    reproducirSonido("descubrimiento");
 
-  contenidoSenales.innerHTML = `
-    <div class="mensaje-senal">
+    contenidoSenales.innerHTML = `
+      <div class="mensaje-senal">
 
-      <p class="etiqueta">
-        ARCHIVO PRIVADO ${String(indice + 1).padStart(2, "0")} · DESCIFRADO
-      </p>
+        <p class="etiqueta">
+          RECUERDO ${String(indice + 1).padStart(2, "0")} · ARCHIVO DESCUBIERTO
+        </p>
 
-      <h3>${secreto.titulo}</h3>
+        <h3>${recuerdo.titulo}</h3>
 
-      <p class="texto-senal">${secreto.mensaje}</p>
+        <p class="texto-senal">${recuerdo.mensaje}</p>
 
-      <button id="regresar-secretos">
-        VOLVER A LOS ARCHIVOS
-      </button>
+        <button id="regresar-recuerdos">
+          VOLVER A LOS RECUERDOS
+        </button>
 
-    </div>
-  `;
-});
+      </div>
+    `;
+  });
 
 
-/* ==========================================
-   REGRESAR A LAS LISTAS
-========================================== */
+  /* ==========================================
+     ABRIR UN SECRETO
+  ========================================== */
 
-contenidoSenales.addEventListener("click", (evento) => {
+  contenidoSenales.addEventListener("click", (evento) => {
 
-  if (evento.target.closest("#regresar-senales")) {
-    reproducirSonido("interfaz");
-    mostrarSenales();
-  }
+    const boton = evento.target.closest("[data-secreto]");
 
-  if (evento.target.closest("#regresar-recuerdos")) {
-    reproducirSonido("interfaz");
-    mostrarRecuerdos();
-  }
+    if (!boton) return;
 
-  if (evento.target.closest("#regresar-carta")) {
-    reproducirSonido("interfaz");
-    mostrarCarta();
-  }
+    const indice = Number(boton.dataset.secreto);
+    const secreto = secretos[indice];
 
-  if (evento.target.closest("#regresar-secretos")) {
-    reproducirSonido("interfaz");
-    mostrarSecretos();
-  }
+    if (!secreto) return;
 
-});
+    reproducirSonido("descubrimiento");
+
+    contenidoSenales.innerHTML = `
+      <div class="mensaje-senal">
+
+        <p class="etiqueta">
+          ARCHIVO PRIVADO ${String(indice + 1).padStart(2, "0")} · DESCIFRADO
+        </p>
+
+        <h3>${secreto.titulo}</h3>
+
+        <p class="texto-senal">${secreto.mensaje}</p>
+
+        <button id="regresar-secretos">
+          VOLVER A LOS ARCHIVOS
+        </button>
+
+      </div>
+    `;
+  });
+
+
+  /* ==========================================
+     REGRESAR A LAS LISTAS
+  ========================================== */
+
+  contenidoSenales.addEventListener("click", (evento) => {
+
+    if (evento.target.closest("#regresar-senales")) {
+      reproducirSonido("interfaz");
+      mostrarSenales();
+    }
+
+    if (evento.target.closest("#regresar-recuerdos")) {
+      reproducirSonido("interfaz");
+      mostrarRecuerdos();
+    }
+
+    if (evento.target.closest("#regresar-carta")) {
+      reproducirSonido("interfaz");
+      mostrarCarta();
+    }
+
+    if (evento.target.closest("#regresar-secretos")) {
+      reproducirSonido("interfaz");
+      mostrarSecretos();
+    }
+
+  });
+
+}
 
 
 /* ==========================================
@@ -636,13 +652,18 @@ botonesPlanetas.forEach((boton) => {
    ESTACIÓN HORIZONTE
 ========================================== */
 
-const estacionBloqueada = document.querySelector(".estacion-bloqueada");
+const estacionBloqueada =
+  document.querySelector(".estacion-bloqueada");
 
 if (estacionBloqueada) {
+
   estacionBloqueada.addEventListener("click", () => {
+
     reproducirSonido("estacion");
     reproducirSonido("alerta");
+
   });
+
 }
 
 
@@ -650,24 +671,28 @@ if (estacionBloqueada) {
    VOLVER AL MAPA
 ========================================== */
 
-botonVolver.addEventListener("click", () => {
+if (botonVolver && pantallaDestino && mapa) {
 
-  detenerMusicaDestino();
-  reproducirSonido("interfaz");
+  botonVolver.addEventListener("click", () => {
 
-  pantallaDestino.hidden = true;
-  mapa.hidden = false;
+    detenerMusicaDestino();
+    reproducirSonido("interfaz");
 
-  mapa.style.opacity = "0";
+    pantallaDestino.hidden = true;
+    mapa.hidden = false;
 
-  requestAnimationFrame(() => {
-    mapa.style.transition = "opacity 1s ease";
-    mapa.style.opacity = "1";
+    mapa.style.opacity = "0";
+
+    requestAnimationFrame(() => {
+      mapa.style.transition = "opacity 1s ease";
+      mapa.style.opacity = "1";
+    });
+
+    window.scrollTo(0, 0);
+
   });
 
-  window.scrollTo(0, 0);
-
-});
+}
 
 
 /* ==========================================
