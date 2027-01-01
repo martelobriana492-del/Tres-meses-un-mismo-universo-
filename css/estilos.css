@@ -1,7 +1,8 @@
-   
+  
 /* ==========================================
    TRES MESES, UN MISMO UNIVERSO
    SISTEMA VISUAL DE EXPLORACIÓN ESPACIAL
+   BRY × BLADI
 ========================================== */
 
 * {
@@ -160,6 +161,7 @@ h1 {
   font-size: 11px;
   letter-spacing: 3px;
   transition: 0.4s ease;
+  border-radius: 0;
 }
 
 .portada button:hover {
@@ -218,9 +220,12 @@ h1 {
 ========================================== */
 
 .mapa {
+  position: relative;
+  width: 100%;
   min-height: 100vh;
   min-height: 100svh;
   padding: 45px 18px 35px;
+  overflow: hidden;
   background: radial-gradient(
     ellipse at 50% 45%,
     #102744 0%,
@@ -244,11 +249,13 @@ h1 {
   font-size: clamp(23px, 5vw, 36px);
   font-weight: 300;
   letter-spacing: 6px;
+  line-height: 1.4;
 }
 
 .encabezado-mapa > p:last-child {
   color: #91a9c6;
   font-size: 12px;
+  line-height: 1.6;
   margin-top: 15px;
 }
 
@@ -261,8 +268,8 @@ h1 {
   z-index: 1;
   width: 100%;
   max-width: 850px;
-  height: 570px;
-  margin: 15px auto 0;
+  height: 590px;
+  margin: 25px auto 0;
 }
 
 .sistema-planetario::before,
@@ -283,8 +290,8 @@ h1 {
 }
 
 .sistema-planetario::after {
-  width: 650px;
-  height: 650px;
+  width: 620px;
+  height: 620px;
 }
 
 /* ==========================================
@@ -326,6 +333,7 @@ h1 {
   font-size: 9px;
   letter-spacing: 2px;
   margin-top: 5px;
+  text-align: center;
 }
 
 .nave-central small {
@@ -345,7 +353,7 @@ h1 {
 }
 
 /* ==========================================
-   PLANETAS
+   DESTINOS Y PLANETAS
 ========================================== */
 
 .destino {
@@ -354,35 +362,51 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: 8px;
+  width: 120px;
+  min-width: 0;
+  padding: 0;
   background: transparent;
   border: none;
+  border-radius: 0;
   color: #dceaff;
-  transition: transform 0.4s ease;
+  text-align: center;
+  transition: filter 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .destino:hover {
-  transform: scale(1.08);
+  filter: brightness(1.2);
+}
+
+.destino:active {
+  filter: brightness(1.25);
 }
 
 .destino strong {
+  display: block;
   font-size: 9px;
   letter-spacing: 2px;
   font-weight: 400;
+  line-height: 1.5;
   white-space: normal;
-  line-height: 1.4;
 }
 
 .destino small {
+  display: block;
   color: #91a9c6;
   font-size: 9px;
   text-align: center;
-  max-width: 135px;
+  width: 100%;
   line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
 .esfera {
   display: block;
+  flex-shrink: 0;
   width: 75px;
   height: 75px;
   border-radius: 50%;
@@ -419,7 +443,6 @@ h1 {
     160deg,
     transparent 0 9px,
     rgba(255,255,255,0.07) 10px 12px,
-    
     transparent 13px 20px
   );
   border-radius: 50%;
@@ -427,7 +450,9 @@ h1 {
   pointer-events: none;
 }
 
-/* COLORES PLANETARIOS */
+/* ==========================================
+   COLORES PLANETARIOS
+========================================== */
 
 .esfera-1 {
   background: radial-gradient(
@@ -479,7 +504,9 @@ h1 {
   );
 }
 
-/* POSICIONES */
+/* ==========================================
+   POSICIONES DE LOS CINCO PLANETAS
+========================================== */
 
 .planeta-1 {
   left: 50%;
@@ -489,26 +516,26 @@ h1 {
 
 .planeta-2 {
   right: 2%;
-  top: 25%;
+  top: 34%;
 }
 
 .planeta-3 {
-  right: 13%;
-  bottom: 3%;
+  right: 8%;
+  bottom: 0;
 }
 
 .planeta-4 {
-  left: 13%;
-  bottom: 3%;
+  left: 8%;
+  bottom: 0;
 }
 
 .planeta-5 {
   left: 2%;
-  top: 25%;
+  top: 34%;
 }
 
 /* ==========================================
-   MOVIMIENTO Y BRILLO DE LOS PLANETAS
+   ANIMACIÓN DE LAS ESFERAS
 ========================================== */
 
 .destino .esfera {
@@ -556,46 +583,44 @@ h1 {
   }
 }
 
-/* EVITAR QUE EL TOQUE CONGELE LA ANIMACIÓN */
-
-.destino .esfera,
-.destino:hover .esfera,
-.destino:active .esfera {
-  animation-play-state: running !important;
-}
-
 /* ==========================================
-   ESTACIÓN HORIZONTE BLOQUEADA
+   ESTACIÓN HORIZONTE
 ========================================== */
 
 .estacion-bloqueada {
   position: relative;
   z-index: 3;
-  width: 230px;
-  margin: -5px auto 25px;
-  padding: 15px;
+  width: min(100%, 300px);
+  min-height: 0;
+  height: auto;
+  margin: 25px auto 25px;
+  padding: 20px 16px;
   text-align: center;
   border: 1px solid rgba(120, 157, 199, 0.3);
-  background: rgba(8, 20, 36, 0.65);
+  background: rgba(8, 20, 36, 0.72);
+  box-shadow: 0 0 25px rgba(65, 115, 170, 0.08);
 }
 
 .estacion-bloqueada > span {
+  display: block;
   font-size: 25px;
   color: #849ab7;
 }
 
 .estacion-bloqueada p {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
-  margin: 8px 0;
+  line-height: 1.6;
+  margin: 10px 0;
 }
 
 .estacion-bloqueada small {
   display: block;
-  color: #7188a7;
-  font-size: 8px;
+  color: #91a9c6;
+  font-size: 9px;
   letter-spacing: 1px;
-  margin-top: 5px;
+  line-height: 1.6;
+  margin-top: 7px;
 }
 
 /* ==========================================
@@ -613,172 +638,15 @@ h1 {
   font-size: 8px;
   letter-spacing: 2px;
   text-align: center;
+  padding: 10px 5px 20px;
 }
 
 /* ==========================================
-   ANIMACIONES GENERALES
-========================================== */
-
-@keyframes abrirIzquierda {
-  to {
-    transform: translateX(-105%);
-  }
-}
-
-@keyframes abrirDerecha {
-  to {
-    transform: translateX(105%);
-  }
-}
-
-@keyframes movimientoEstrellas {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-350px);
-  }
-}
-
-@keyframes aparicion {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulso {
-  0%, 100% {
-    transform: scale(0.9);
-    opacity: 0.35;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 0.8;
-  }
-}
-
-/* ==========================================
-   ADAPTACIÓN A CELULARES
-========================================== */
-
-@media (max-width: 600px) {
-
-  .contenido-portada {
-    width: 94%;
-  }
-
-  h1 {
-    letter-spacing: 3px;
-  }
-
-  .etiqueta {
-    letter-spacing: 3px;
-  }
-
-  .subtitulo {
-    letter-spacing: 6px;
-  }
-
-  .portada button {
-    padding: 16px 22px;
-  }
-
-  .mapa {
-    padding: 35px 10px 25px;
-  }
-
-  .encabezado-mapa h2 {
-    letter-spacing: 3px;
-  }
-
-  .sistema-planetario {
-    height: 530px;
-    margin-top: 20px;
-  }
-
-  .sistema-planetario::before {
-    width: 260px;
-    height: 260px;
-  }
-
-  .sistema-planetario::after {
-    width: 390px;
-    height: 390px;
-  }
-
-  .nave-central {
-    width: 105px;
-    height: 105px;
-  }
-
-  .esfera {
-    width: 62px;
-    height: 62px;
-  }
-
-  .destino strong {
-    font-size: 8px;
-  }
-
-  .destino small {
-    font-size: 8px;
-    max-width: 105px;
-  }
-
-  .planeta-1 {
-    top: 5px;
-  }
-
-  .planeta-2 {
-    right: 0;
-    top: 27%;
-  }
-
-  .planeta-3 {
-    right: 5%;
-    bottom: 0;
-  }
-
-  .planeta-4 {
-    left: 5%;
-    bottom: 0;
-  }
-
-  .planeta-5 {
-    left: 0;
-    top: 27%;
-  }
-
-  .estacion-bloqueada {
-    margin-top: 0;
-  }
-
-  .estado-nave {
-    gap: 10px;
-    font-size: 7px;
-  }
-}
-
-/* ==========================================
-   MOVIMIENTO EN PANTALLAS TÁCTILES
-========================================== */
-
-@media (hover: none) and (pointer: coarse) {
-  .destino .esfera {
-    animation-play-state: running !important;
-  }
-}
-
-/* ==========================================
-   DESTINOS · INTERFAZ GALÁCTICA
+   PANTALLAS DE DESTINOS
 ========================================== */
 
 .destino-pantalla {
+  position: relative;
   min-height: 100vh;
   min-height: 100svh;
   padding: 55px 18px;
@@ -830,8 +698,6 @@ h1 {
   text-align: left;
 }
 
-/* TARJETAS */
-
 .boton-senal {
   position: relative;
   display: grid;
@@ -841,29 +707,19 @@ h1 {
   width: 100%;
   min-height: 68px;
   padding: 14px 16px;
-
   color: #e5edf8;
   text-align: left;
-
-  background:
-    linear-gradient(
-      110deg,
-      rgba(25, 49, 78, 0.88),
-      rgba(7, 19, 36, 0.92)
-    );
-
+  background: linear-gradient(
+    110deg,
+    rgba(25, 49, 78, 0.88),
+    rgba(7, 19, 36, 0.92)
+  );
   border: 1px solid rgba(139, 181, 225, 0.32);
   border-radius: 8px;
-
   box-shadow:
     0 5px 18px rgba(0, 0, 0, 0.25),
     inset 0 0 15px rgba(109, 158, 214, 0.04);
-
-  transition:
-    border-color 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+  transition: 0.3s ease;
 }
 
 .boton-senal:hover {
@@ -906,21 +762,16 @@ h1 {
   width: 100%;
   margin: 35px auto;
   padding: 30px 22px;
-
-  background:
-    radial-gradient(
-      ellipse at top,
-      rgba(34, 69, 108, 0.6),
-      rgba(5, 15, 29, 0.96) 75%
-    );
-
+  background: radial-gradient(
+    ellipse at top,
+    rgba(34, 69, 108, 0.6),
+    rgba(5, 15, 29, 0.96) 75%
+  );
   border: 1px solid rgba(151, 190, 232, 0.5);
   border-radius: 10px;
-
   box-shadow:
     0 0 35px rgba(72, 133, 196, 0.12),
     inset 0 0 25px rgba(120, 174, 226, 0.05);
-
   animation: aparecerMensaje 0.7s ease both;
 }
 
@@ -950,15 +801,12 @@ h1 {
   display: inline-block;
   margin-top: 25px;
   padding: 15px 22px;
-
   color: #dceaff;
   font-size: 10px;
   letter-spacing: 2px;
-
   background: rgba(35, 65, 101, 0.25);
   border: 1px solid rgba(169, 199, 235, 0.55);
   border-radius: 5px;
-
   transition: 0.3s ease;
 }
 
@@ -974,15 +822,57 @@ h1 {
 }
 
 /* ==========================================
-   ANIMACIONES
+   ANIMACIONES GENERALES
 ========================================== */
+
+@keyframes abrirIzquierda {
+  to {
+    transform: translateX(-105%);
+  }
+}
+
+@keyframes abrirDerecha {
+  to {
+    transform: translateX(105%);
+  }
+}
+
+@keyframes movimientoEstrellas {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-350px);
+  }
+}
+
+@keyframes aparicion {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulso {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+}
 
 @keyframes aparecerMensaje {
   from {
     opacity: 0;
     transform: translateY(15px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -990,10 +880,159 @@ h1 {
 }
 
 /* ==========================================
-   ADAPTACIÓN A CELULARES
+   ADAPTACIÓN PARA CELULARES
 ========================================== */
 
 @media (max-width: 600px) {
+
+  .contenido-portada {
+    width: 94%;
+  }
+
+  h1 {
+    letter-spacing: 3px;
+  }
+
+  .etiqueta {
+    letter-spacing: 3px;
+  }
+
+  .subtitulo {
+    letter-spacing: 6px;
+  }
+
+  .portada button {
+    padding: 16px 22px;
+  }
+
+  .mapa {
+    width: 100%;
+    min-height: 100svh;
+    height: auto;
+    padding: 35px 10px 25px;
+    overflow: hidden;
+  }
+
+  .encabezado-mapa h2 {
+    letter-spacing: 3px;
+  }
+
+  .sistema-planetario {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 550px;
+    margin: 25px auto 0;
+  }
+
+  .sistema-planetario::before {
+    width: 250px;
+    height: 250px;
+  }
+
+  .sistema-planetario::after {
+    width: 350px;
+    height: 350px;
+  }
+
+  .nave-central {
+    left: 50%;
+    top: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+  }
+
+  .nave-central > span {
+    font-size: 32px;
+  }
+
+  .nave-central p {
+    font-size: 8px;
+  }
+
+  .destino {
+    width: 105px;
+    max-width: 105px;
+    gap: 6px;
+  }
+
+  .esfera {
+    width: 62px;
+    height: 62px;
+  }
+
+  .destino strong {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+  }
+
+  .destino small {
+    font-size: 8px;
+    line-height: 1.5;
+    max-width: 105px;
+  }
+
+  /* PLANETA SUPERIOR */
+
+  .planeta-1 {
+    left: 50%;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+  }
+
+  /* PLANETAS LATERALES */
+
+  .planeta-2 {
+    right: 0;
+    left: auto;
+    top: 34%;
+    bottom: auto;
+  }
+
+  .planeta-5 {
+    left: 0;
+    right: auto;
+    top: 34%;
+    bottom: auto;
+  }
+
+  /* PLANETAS INFERIORES */
+
+  .planeta-3 {
+    right: 0;
+    left: auto;
+    bottom: 0;
+    top: auto;
+  }
+
+  .planeta-4 {
+    left: 0;
+    right: auto;
+    bottom: 0;
+    top: auto;
+  }
+
+  /* ESTACIÓN SEPARADA DEL MAPA */
+
+  .estacion-bloqueada {
+    position: relative;
+    z-index: 3;
+    width: min(90%, 280px);
+    margin: 20px auto 25px;
+    padding: 17px 12px;
+  }
+
+  .estado-nave {
+    gap: 10px;
+    font-size: 7px;
+    line-height: 1.6;
+  }
+
+  /* PANTALLAS DE DESTINO */
 
   .destino-pantalla {
     padding: 40px 15px;
@@ -1010,7 +1049,7 @@ h1 {
   }
 
   .boton-senal {
-    grid-template-columns: 105px minmax(0, 1fr) 22px;
+    grid-template-columns: 100px minmax(0, 1fr) 22px;
     gap: 7px;
     min-height: 65px;
     padding: 12px 10px;
@@ -1051,145 +1090,49 @@ h1 {
   }
 }
 
-
-/* ESTILO GENERAL DE BOTONES */
-button {
-  background: rgba(10, 25, 48, 0.85);
-  color: #c9ddf5;
-  border: 1px solid #718eae;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 13px;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-button:hover {
-  background: rgba(75, 115, 160, 0.25);  
-  
-  border-color: #b8d5f5;
-}
-
-/* CONTROL DE PANTALLAS */
-
-[hidden] {
-  display: none !important;
-}
-
 /* ==========================================
-   MAPA GALÁCTICO · AJUSTE FINAL RESPONSIVE
-   BRY × BLADI
+   PANTALLAS MUY ESTRECHAS
 ========================================== */
 
-/* Posiciones para pantallas grandes */
-.planeta-1 {
-  left: 50%;
-  top: 0;
-  right: auto;
-  bottom: auto;
-  transform: translateX(-50%);
-}
-
-.planeta-2 {
-  right: 2%;
-  top: 25%;
-  left: auto;
-  bottom: auto;
-  transform: none;
-}
-
-.planeta-3 {
-  right: 13%;
-  bottom: 3%;
-  left: auto;
-  top: auto;
-  transform: none;
-}
-
-.planeta-4 {
-  left: 13%;
-  bottom: 3%;
-  right: auto;
-  top: auto;
-  transform: none;
-}
-
-.planeta-5 {
-  left: 2%;
-  top: 25%;
-  right: auto;
-  bottom: auto;
-  transform: none;
-}
-
-/* El movimiento táctil no debe alterar la posición del planeta */
-.destino {
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-.destino:hover {
-  transform: none;
-}
-
-.planeta-1:hover {
-  transform: translateX(-50%) scale(1.05);
-}
-
-.planeta-2:hover,
-.planeta-3:hover,
-.planeta-4:hover,
-.planeta-5:hover {
-  transform: scale(1.05);
-}
-
-@media (max-width: 600px) {
-  .mapa {
-    width: 100%;
-    min-height: 100svh;
-    height: auto;
-    padding: 35px 10px 25px;
-    overflow: hidden;
-  }
-
-  .encabezado-mapa h2 {
-    letter-spacing: 3px;
-  }
+@media (max-width: 360px) {
 
   .sistema-planetario {
-    position: relative;
-    width: 100%;
-    max-width: 420px;
     height: 530px;
-    margin: 20px auto 15px;
-  }
-
-  .sistema-planetario::before {
-    width: 250px;
-    height: 250px;
-  }
-
-  .sistema-planetario::after {
-    width: 370px;
-    height: 370px;
-  }
-
-  .nave-central {
-    left: 50%;
-    top: 50%;
-    width: 100px;
-    height: 100px;
-    transform: translate(-50%, -50%);
   }
 
   .destino {
-    min-width: 95px;
-    max-width: 112px;
-    gap: 6px;
+    width: 98px;
   }
 
-  .destino strong {
-    font-size: 8px;
-    line-height: 
+  .esfera {
+    width: 58px;
+    height: 58px;
+  }
+
+  .planeta-2,
+  .planeta-5 {
+    top: 35%;
+  }
+
+  .boton-senal {
+    grid-template-columns: 88px minmax(0, 1fr) 18px;
+    gap: 5px;
+    padding: 10px 8px;
+  }
+}
+
+/* ==========================================
+   DISPOSITIVOS TÁCTILES
+========================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+  .destino {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .destino .esfera {
+    animation-play-state: running !important;
+  }
+}
+ 
